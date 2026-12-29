@@ -1,0 +1,98 @@
+[
+  {
+    "id": "KB-101",
+    "title": "Access recovery",
+    "team": "Identity",
+    "priority": "Urgent",
+    "minutes": 15,
+    "sensitive": true,
+    "reply": "Use the password reset option on the sign-in screen. Never share passwords or verification codes. If access is still blocked, our identity team will verify your account through the secure portal.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 15 minutes. A separate reviewer must approve before delivery."
+  },
+  {
+    "id": "KB-204",
+    "title": "Refund request",
+    "team": "Billing",
+    "priority": "High",
+    "minutes": 60,
+    "sensitive": true,
+    "reply": "Our billing team reviews refund eligibility against the original order. Please reference the order in the secure billing portal. We will confirm the outcome after review.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 60 minutes. A separate reviewer must approve before delivery."
+  },
+  {
+    "id": "KB-211",
+    "title": "Billing dispute",
+    "team": "Billing",
+    "priority": "High",
+    "minutes": 60,
+    "sensitive": true,
+    "reply": "Open Billing and select the disputed charge to request a review. Please do not send card numbers. Our team will check the payment record before confirming any adjustment.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 60 minutes. A separate reviewer must approve before delivery."
+  },
+  {
+    "id": "KB-310",
+    "title": "Service interruption",
+    "team": "Reliability",
+    "priority": "Urgent",
+    "minutes": 15,
+    "sensitive": true,
+    "reply": "Our reliability team will investigate the service interruption. Please check the service status page and share the affected feature through the secure support form.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 15 minutes. A separate reviewer must approve before delivery."
+  },
+  {
+    "id": "KB-407",
+    "title": "Delivery tracking",
+    "team": "Fulfilment",
+    "priority": "Normal",
+    "minutes": 240,
+    "sensitive": false,
+    "reply": "Open Orders, select the order and choose Track delivery. If tracking is missing, use the help option on that order so our fulfilment team can investigate.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 240 minutes. An operator may send the standard reply."
+  },
+  {
+    "id": "KB-420",
+    "title": "Product setup",
+    "team": "Success",
+    "priority": "Normal",
+    "minutes": 240,
+    "sensitive": false,
+    "reply": "Open Workspace settings and select Getting started. Follow the setup checklist, then use the help menu if a step is unavailable.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 240 minutes. An operator may send the standard reply."
+  },
+  {
+    "id": "KB-501",
+    "title": "Privacy request",
+    "team": "Privacy",
+    "priority": "Urgent",
+    "minutes": 15,
+    "sensitive": true,
+    "reply": "Please submit your data request through the secure privacy form. Our privacy team will verify your identity before disclosing or changing any information.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 15 minutes. A separate reviewer must approve before delivery."
+  },
+  {
+    "id": "KB-900",
+    "title": "Manual triage",
+    "team": "General",
+    "priority": "High",
+    "minutes": 60,
+    "sensitive": true,
+    "reply": "Please describe the affected feature and what you expected to happen. Omit personal information, access codes and payment details. A support specialist will review the case.",
+    "version": "1.0",
+    "owner": "Demo service desk",
+    "policy": "First response within 60 minutes. A separate reviewer must approve before delivery."
+  }
+]

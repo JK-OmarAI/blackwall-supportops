@@ -1,0 +1,8 @@
+**
+!main.py
+!core.py
+!schema.sql
+!requirements.txt
+!web/
+!web/**
+!knowledge.json

@@ -1,0 +1,10 @@
+.env*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.blackwall/
+AGENTS.md
+*.log
+*.local.*
+*.sqlite*

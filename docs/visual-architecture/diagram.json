@@ -1,0 +1,184 @@
+{
+  "title": "BLACKWALL SupportOps",
+  "visibility": "Public",
+  "context": "SYNTHETIC DEMO",
+  "summary": "Only a reviewed sensitive draft can reach the local mailbox. No real email leaves the demo.",
+  "references": {
+    "1": "n8n/intake.json",
+    "2": "core.py",
+    "3": "main.py",
+    "4": "schema.sql"
+  },
+  "flow": [
+    {
+      "icon": "mail",
+      "label": "Ticket intake",
+      "detail": "Webhook or fixture",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "icon": "review",
+      "label": "Local triage",
+      "detail": "Team and SLA",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "icon": "book",
+      "label": "Draft a reply",
+      "detail": "Cited article",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "icon": "shield",
+      "label": "Approval gate",
+      "detail": "Local mailbox",
+      "sources": [
+        "4"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "condition": "Repeated event",
+      "parent": 0,
+      "icon": "flow",
+      "label": "Replay result",
+      "detail": "No second ticket",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "condition": "Model offline",
+      "parent": 1,
+      "icon": "sliders",
+      "label": "Rule fallback",
+      "detail": "No remote data",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "condition": "Unknown issue",
+      "parent": 2,
+      "icon": "support",
+      "label": "Escalate",
+      "detail": "Ask for context",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "condition": "Sensitive reply",
+      "parent": 3,
+      "icon": "lock",
+      "label": "Hold for review",
+      "detail": "Separate key",
+      "sources": [
+        "4"
+      ]
+    }
+  ],
+  "routes": [],
+  "architecture": [
+    {
+      "name": "Intake path",
+      "nodes": [
+        {
+          "icon": "flow",
+          "label": "n8n webhook",
+          "detail": "Header authentication",
+          "sources": [
+            "1"
+          ]
+        },
+        {
+          "icon": "code",
+          "label": "FastAPI",
+          "detail": "Validate and route",
+          "sources": [
+            "2"
+          ]
+        },
+        {
+          "icon": "db",
+          "label": "PostgreSQL",
+          "detail": "Events, tickets and audit",
+          "sources": [
+            "3"
+          ]
+        }
+      ],
+      "note": "The local operator dashboard uses the API directly. The optional n8n import uses a separate inbound key."
+    },
+    {
+      "name": "Review path",
+      "nodes": [
+        {
+          "icon": "book",
+          "label": "Local knowledge",
+          "detail": "Approved article and version",
+          "sources": [
+            "1"
+          ]
+        },
+        {
+          "icon": "review",
+          "label": "Operator",
+          "detail": "Review sensitive responses",
+          "sources": [
+            "2"
+          ]
+        },
+        {
+          "icon": "mail",
+          "label": "Mock mailbox",
+          "detail": "One receipt per ticket",
+          "sources": [
+            "3"
+          ]
+        }
+      ],
+      "note": "The classifier never needs a customer identity. The sample delivery adapter writes locally."
+    }
+  ],
+  "social": {
+    "icon": "support",
+    "title": [
+      "Which tickets",
+      "need a person?"
+    ],
+    "items": [
+      {
+        "icon": "mail",
+        "label": "Route the issue",
+        "detail": "Assign a team and a response deadline.",
+        "sources": [
+          "1"
+        ]
+      },
+      {
+        "icon": "book",
+        "label": "Show the source",
+        "detail": "Attach the article behind each draft.",
+        "sources": [
+          "2"
+        ]
+      },
+      {
+        "icon": "shield",
+        "label": "Review before sending",
+        "detail": "Keep sensitive replies on hold.",
+        "sources": [
+          "3"
+        ]
+      }
+    ]
+  }
+}

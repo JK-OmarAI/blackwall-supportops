@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupportOps · BLACKWALL</title><link rel="stylesheet" href="/web/style.css">
+<script src="/web/app.js" defer></script></head><body>
+<header><div class="wrap nav"><span class="brand"><i></i>BLACKWALL</span><span class="product">SupportOps</span>
+<nav><button id="primary" aria-pressed="true">Inbox</button><button id="secondary" aria-pressed="false">Performance</button></nav>
+<span class="badge">Synthetic data</span><button id="lock" title="Lock workspace">Lock</button></div></header>
+<main class="wrap"><div class="heading"><div><div class="kicker">SERVICE DESK</div><h1 id="title">Support queue</h1></div>
+<button class="cta" id="new">＋ New ticket</button></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="workspace" hidden></div></main>
+<dialog id="login"><form id="access"><div class="kicker">BLACKWALL / SUPPORTOPS</div><h2>Unlock workspace</h2>
+<p>Use your local OPS_KEY from .env. This demo accepts synthetic data only.</p>
+<label>Workspace key<input type="password" required autocomplete="off" id="token"></label><p id="autherror" role="alert"></p><button class="cta">Unlock</button></form></dialog>
+<dialog id="editor"></dialog>
+</body></html>

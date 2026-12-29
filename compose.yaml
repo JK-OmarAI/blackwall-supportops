@@ -1,0 +1,53 @@
+name: blackwall-supportops
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run scripts/setup.py}
+      POSTGRES_DB: supportops
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d supportops"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db/supportops
+      OPS_KEY: ${OPS_KEY:?run scripts/setup.py}
+      APPROVAL_KEY: ${APPROVAL_KEY:?run scripts/setup.py}
+      SEED_DEMO: "1"
+    ports: ["127.0.0.1:8170:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=2)"]
+      interval: 4s
+      timeout: 4s
+      retries: 20
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.45.7
+    profiles: [automation]
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_SECURE_COOKIE: "false"
+      WEBHOOK_URL: http://localhost:8171/
+    ports: ["127.0.0.1:8171:5678"]
+    volumes:
+      - workflows:/home/node/.n8n
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  data:
+  workflows:
